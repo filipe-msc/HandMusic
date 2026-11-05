@@ -1,26 +1,24 @@
-//lógica_1 para detecção de borda.
+#pragma once
+#include "hitbox.hpp"
 
-// Variáveis que devem persistir entre os frames (podem ficar na classe do Instrumento)
-bool wasInside = false;
-float lastX = 0, lastY = 0;
+namespace handmusic {
 
-// Dentro do seu loop principal (video.isOpened()):
-while (window.isOpen()) {
-    // 1. Pega coordenada (x, y) atual do MediaPipe
-    
-    // 2. Calcula a velocidade (distância percorrida desde o último frame)
-    float speed = std::sqrt(std::pow(x - lastX, 2) + std::pow(y - lastY, 2));
-    
-    // 3. Checa se (x, y) está dentro do retângulo (hitbox) definido no JSON
-    bool isInside = (x > hitbox.left && x < hitbox.right && y > hitbox.top && y < hitbox.bottom);
-    
-    // 4. A Lógica de Gatilho (Igual ao drumCV.py)
-    if (isInside && !wasInside && speed > minVelocityThreshold) {
-        sfmlSound.play(); 
+struct EdgeTrigger {
+    bool  wasInside = false;
+    float lastX = 0.f, lastY = 0.f;
+
+    bool update(float x, float y, const Hitbox& hb, float minVel) {
+        const float dx = x - lastX, dy = y - lastY;
+        const float speed2 = dx*dx + dy*dy;
+        const bool inside = (x > hb.left && x < hb.right &&
+                             y > hb.top  && y < hb.bottom);
+        const bool hit = inside && !wasInside && speed2 > minVel * minVel;
+        wasInside = inside;
+        lastX = x; lastY = y;
+        return hit;
     }
-    
-    // 5. Atualiza os estados para a próxima iteração do loop
-    wasInside = isInside;
-    lastX = x;
-    lastY = y;
-}
+
+    void resetTracking() { wasInside = false; }  // MediaPipe perdeu a mão
+};
+
+} // namespace handmusic
