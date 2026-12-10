@@ -1,0 +1,4 @@
+/home/filipemsc/Área de Trabalho/stage_control_cpp/build/CMakeFiles/stage_control.dir
+/home/filipemsc/Área de Trabalho/stage_control_cpp/build/CMakeFiles/edit_cache.dir
+/home/filipemsc/Área de Trabalho/stage_control_cpp/build/CMakeFiles/rebuild_cache.dir
+/home/filipemsc/Área de Trabalho/stage_control_cpp/build/CMakeFiles/stage_control_autogen.dir
